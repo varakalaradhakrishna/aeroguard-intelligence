@@ -5,13 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import cv2
 import streamlit as st
 
 from src.database.repository import AeroGuardRepository
 from src.utilities.config import AppConfig
-from src.video.sample_generator import _draw_aerial_property_base, _draw_truck, _overlay_drone_hud
-from src.vision.detector import render_annotated_frame
 
 ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets"
 
@@ -264,6 +261,10 @@ def ensure_hero_preview_image() -> Path:
     out_path = demo_dir / "hero_preview_annotated.jpg"
     if out_path.exists():
         return out_path
+
+    import cv2
+    from src.video.sample_generator import _draw_aerial_property_base, _draw_truck, _overlay_drone_hud
+    from src.vision.detector import render_annotated_frame
 
     raw_path = demo_dir / "_hero_raw.jpg"
     img = _draw_aerial_property_base(720, 405, "Garage Driveway", is_night=False)
