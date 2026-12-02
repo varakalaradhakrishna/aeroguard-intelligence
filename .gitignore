@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+*.local
+
+# Generated Runtime Data & Models
+data/processed/*.db
+data/processed/*.db-wal
+data/processed/*.db-shm
+data/processed/frames/
+data/processed/exports/
+data/sample/*.mp4
+data/sample/*.csv
+*.pt
+*.onnx
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,8 @@
+# Known Limitations — AeroGuard Intelligence
+
+1. **No Physical Drone Connectivity**: All live monitoring patrols and default telemetry streams are simulated in software (`is_simulated=True`). Real MAVLink/FlytBase hardware integration is outside the scope of this assessment build.
+2. **No Physical Re-Identification or License Plate OCR**: Historical matches in Detection Explorer and Incident Investigation group observations by object category (`person`, `vehicle`), HSV color hint, and property zone. AeroGuard cannot verify whether two separate observations depict the same physical individual or vehicle.
+3. **Coarse Vehicle Classification**: Standard COCO-pretrained YOLO models detect generic classes (`car`, `truck`, `bus`, `motorcycle`) rather than fine-grained vehicle makes/models (e.g., distinguishing a Ford F150 from another pickup truck).
+4. **Synthetic Demo Fixtures vs. Real Photographs**: Top-down geometric demo fixtures (`src/video/sample_generator.py`) are designed for deterministic scenario testing and clear visual demonstration; real-world uploaded video footage should use the Ultralytics YOLO backend (`auto` or `yolo` mode).
+5. **CPU Inference Latency for Optional VLM**: Enabling Hugging Face BLIP image captioning on CPU increases per-frame latency significantly and downloads model weights (~990 MB) on first use; therefore VLM captioning defaults to disabled (`AEROGUARD_ENABLE_VLM_CAPTIONING=false`).
+6. **External LLM Optionality**: Without `OPENAI_API_KEY` or `GOOGLE_API_KEY`, the AI Security Assistant operates in its deterministic SQLite-grounded fallback mode, which handles structured security queries accurately but does not perform free-form open-ended reasoning beyond the retrieved records.

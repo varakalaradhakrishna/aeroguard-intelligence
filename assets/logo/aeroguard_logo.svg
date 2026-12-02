@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="agShieldGrad" x1="16" y1="12" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="agSweepGrad" x1="60" y1="60" x2="98" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer hexagonal security shield -->
+  <path d="M60 8L104 28V58C104 84.5 85.2 103.8 60 112C34.8 103.8 16 84.5 16 58V28L60 8Z" fill="#0B1220" stroke="url(#agShieldGrad)" stroke-width="3.5"/>
+  <!-- Radar concentric rings -->
+  <circle cx="60" cy="58" r="30" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="60" cy="58" r="19" stroke="#2563EB" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- Radar sweep sector -->
+  <path d="M60 58L82 37A30 30 0 0 1 90 58Z" fill="url(#agSweepGrad)"/>
+  <!-- Quadrotor drone arms -->
+  <line x1="41" y1="39" x2="79" y2="77" stroke="#93C5FD" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="79" y1="39" x2="41" y2="77" stroke="#93C5FD" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Drone rotor rings -->
+  <circle cx="38" cy="36" r="6.5" stroke="#06B6D4" stroke-width="2.2" fill="#0F172A"/>
+  <circle cx="82" cy="36" r="6.5" stroke="#06B6D4" stroke-width="2.2" fill="#0F172A"/>
+  <circle cx="38" cy="80" r="6.5" stroke="#3B82F6" stroke-width="2.2" fill="#0F172A"/>
+  <circle cx="82" cy="80" r="6.5" stroke="#3B82F6" stroke-width="2.2" fill="#0F172A"/>
+  <!-- Central optical core -->
+  <rect x="52" y="50" width="16" height="16" rx="4" fill="#1E293B" stroke="url(#agShieldGrad)" stroke-width="2.2"/>
+  <circle cx="60" cy="58" r="3.5" fill="#06B6D4"/>
+</svg>
